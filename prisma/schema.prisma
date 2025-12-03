@@ -1,0 +1,22 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  name          String
+  gender        String?     // temporarily optional
+  civil_status  String?     // temporarily optional
+  birthday      DateTime?   // temporarily optional
+  age           Int?        // temporarily optional
+  email         String
+  password      String
+  role          String    @default("user")
+  status        Int       @default(1)  // 1 = active, 0 = inactive
+  createdAt     DateTime  @default(now())
+  modifiedAt    DateTime  @updatedAt
+}
